@@ -9,12 +9,13 @@ import {
 
 // --- Shared Components ---
 
-const Button = ({ children, className = '', onClick, href }: any) => {
+const Button = ({ children, className = '', onClick, href, ...props }: any) => {
   const Component = href ? 'a' : 'button';
   return (
     <Component 
       href={href}
       onClick={onClick}
+      {...props}
       className={`inline-flex items-center justify-center text-center text-white font-heading font-bold text-lg md:text-xl py-4 px-8 rounded-full transition-all transform hover:-translate-y-1 bg-emerald-500 hover:bg-emerald-600 shadow-[0_8px_20px_rgba(16,185,129,0.3)] hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] ${className}`}
     >
       {children}
@@ -433,7 +434,7 @@ const Pricing = () => {
           </ul>
 
           <div className="flex justify-center w-full relative z-10 mt-auto">
-            <Button href="#oferta" className="w-full text-sm md:text-base py-3 md:py-4 px-2">
+            <Button href="https://pay.kiwify.com.br/F0JR0oy" target="_blank" className="w-full text-sm md:text-base py-3 md:py-4 px-2">
               ASSINAR BÁSICO
             </Button>
           </div>
@@ -493,7 +494,7 @@ const Pricing = () => {
           </ul>
 
           <div className="flex justify-center w-full relative z-10 mt-auto">
-            <Button href="#oferta" className="w-full text-base py-4 shadow-[0_5px_15px_rgba(16,185,129,0.3)]">
+            <Button href="https://pay.kiwify.com.br/TSq6AbG" target="_blank" className="w-full text-base py-4 shadow-[0_5px_15px_rgba(16,185,129,0.3)]">
               ASSINAR PREMIUM
             </Button>
           </div>
